@@ -1,0 +1,309 @@
+{% extends 'volcan/base.html' %}
+{% load static %}
+
+{% block title %}Inicio — Estación de Servicios Volcán{% endblock %}
+
+{% block content %}
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-diagonal"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-container">
+    <div class="hero-content">
+      
+      <h1 class="hero-title">30 años impulsando Bolivia:<br><span class="hero-accent">Calidad Garantizada 24/7</span></h1>
+      <p class="hero-sub">Suministro estratégico de Diesel Oil y Gasolina para el transporte, la industria y el sector institucional, integrando cumplimiento normativo impecable y logística responsable.</p>
+      <div class="hero-btns">
+        <a href="{% url 'servicios' %}" class="btn btn-primary">Ver servicios</a>
+        <a href="{% url 'contratos' %}" class="btn btn-outline">Solicitar contrato</a>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <div class="hero-card-title">COMBUSTIBLES DISPONIBLES</div>
+      <div class="fuel-row">
+        <div style="display:flex;align-items:center;gap:10px"><svg width="32" height="32" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="20" width="28" height="36" rx="4" fill="#378ADD"/><rect x="12" y="24" width="20" height="12" rx="2" fill="#1a5fa8"/><path d="M36 28h8a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4h-8" stroke="#FFD60A" stroke-width="2.5" stroke-linecap="round"/><path d="M44 36v10a3 3 0 0 0 6 0v-4" stroke="#FFD60A" stroke-width="2.5" stroke-linecap="round"/><rect x="16" y="52" width="12" height="4" rx="2" fill="#378ADD"/><path d="M22 20V12a2 2 0 0 1 2-2h4" stroke="#93B8E8" stroke-width="2" stroke-linecap="round"/></svg><div><div class="fuel-name">Diesel Oil</div><div class="fuel-type">Automotriz · Industrial · Flota</div></div></div>
+        <span class="fuel-badge available">Disponible</span>
+      </div>
+      <div class="fuel-row">
+        <div style="display:flex;align-items:center;gap:10px"><svg width="32" height="32" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 52V24a4 4 0 0 1 4-4h16a4 4 0 0 1 4 4v28" stroke="#FF9F0A" stroke-width="2.5" stroke-linecap="round"/><rect x="16" y="50" width="32" height="6" rx="3" fill="#FF9F0A"/><path d="M28 20V14h8v6" stroke="#FFD60A" stroke-width="2.5" stroke-linecap="round"/><circle cx="32" cy="10" r="4" fill="#FFD60A"/><path d="M26 35 q6-8 12 0" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M28 42 q4-6 8 0" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/></svg><div><div class="fuel-name">Gasolina</div><div class="fuel-type">Especial · Especial Plus</div></div></div>
+        <span class="fuel-badge available">Disponible</span>
+      </div>
+      <div class="fuel-row">
+        <div style="display:flex;align-items:center;gap:10px"><svg width="32" height="32" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 36 C8 36 14 28 22 32 L32 38 C36 40 40 38 42 34" stroke="#30D158" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M42 34 C46 30 54 30 56 34" stroke="#30D158" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M8 36 C6 38 6 42 10 42 L30 42" stroke="#30D158" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M56 34 C58 36 58 40 54 42 L34 44" stroke="#30D158" stroke-width="3" stroke-linecap="round" fill="none"/><circle cx="20" cy="20" r="8" fill="#30D158" opacity="0.3" stroke="#30D158" stroke-width="2"/><circle cx="44" cy="20" r="8" fill="#30D158" opacity="0.3" stroke="#30D158" stroke-width="2"/><path d="M16 20 l3 3 6-6" stroke="#30D158" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M40 20 l3 3 6-6" stroke="#30D158" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><div><div class="fuel-name">Contratos institucionales</div><div class="fuel-type">Empresas e instituciones</div></div></div>
+        <span class="fuel-badge consult">Consultar</span>
+      </div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO RAPIDO -->
+<div class="contacto-rapido">
+  <span class="contacto-rapido-icon">📞</span>
+  <span class="contacto-rapido-num">{{ contacto.telefonos.0 }} · {{ contacto.telefonos.1 }}</span>
+  <span class="contacto-rapido-sep">·</span>
+  <span class="contacto-rapido-email">{{ contacto.email }}</span>
+</div>
+
+<!-- ESTADO PLAYAS -->
+<div class="playas-strip">
+  <div class="playas-strip-header">
+    <span class="playas-strip-title">🔴 ESTADO EN TIEMPO REAL</span>
+    <span class="playas-strip-sub">Actualizado por el personal de turno</span>
+  </div>
+  <div class="playas-strip-grid">
+    {% for playa_obj, playa_nombre in playas_list %}
+    <div class="playa-strip-card">
+      <div class="playa-strip-top">
+        <span class="playa-strip-nombre">{{ playa_nombre }}</span>
+      </div>
+      <div class="playa-strip-combs">
+        <div class="playa-strip-comb">
+          <div class="playa-strip-comb-header">
+            <span class="playa-strip-comb-label">🛢 Diesel Oil · 4 mangueras</span>
+            <span class="playa-strip-comb-pct estado-{{ playa_obj.diesel_estado }}">{{ playa_obj.diesel_nivel }}% · {{ playa_obj.get_diesel_estado_display }}</span>
+          </div>
+          <div class="playa-barra-wrap">
+            <div class="playa-barra diesel-barra" style="width:{{ playa_obj.diesel_nivel }}%"></div>
+          </div>
+          <div class="playa-fila-inline fila-{{ playa_obj.fila_diesel }}">
+            {% if playa_obj.fila_diesel == "sin_fila" %}🟢 Sin fila
+            {% elif playa_obj.fila_diesel == "fila_corta" %}🟡 Fila corta
+            {% else %}🔴 Fila larga{% endif %}
+          </div>
+        </div>
+        <div class="playa-strip-comb">
+          <div class="playa-strip-comb-header">
+            <span class="playa-strip-comb-label">⛽ Gasolina · 8 mangueras</span>
+            <span class="playa-strip-comb-pct estado-{{ playa_obj.gasolina_estado }}">{{ playa_obj.gasolina_nivel }}% · {{ playa_obj.get_gasolina_estado_display }}</span>
+          </div>
+          <div class="playa-barra-wrap">
+            <div class="playa-barra gas-barra" style="width:{{ playa_obj.gasolina_nivel }}%"></div>
+          </div>
+          <div class="playa-fila-inline fila-{{ playa_obj.fila_gasolina }}">
+            {% if playa_obj.fila_gasolina == "sin_fila" %}🟢 Sin fila
+            {% elif playa_obj.fila_gasolina == "fila_corta" %}🟡 Fila corta
+            {% else %}🔴 Fila larga{% endif %}
+          </div>
+        </div>
+      </div>
+      <div class="playa-strip-updated">Actualizado: {{ playa_obj.actualizado|date:"d/m/Y H:i" }}</div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+
+<div class="bidon-banner">
+  <div class="bidon-banner-inner">
+    <div class="bidon-banner-left">
+      <span class="bidon-banner-icon">🛢</span>
+      <div>
+        <div class="bidon-banner-title">Venta en bidón disponible · Diesel Oil y Gasolina</div>
+        <div class="bidon-banner-sub">Gasolina: Carnet original + fotocopia · Límite 120 lts/mes · Mayor de 18 años · Registro: <a href="https://siscarguio.gob.bo/" target="_blank" style="color:#FFD60A;font-weight:700">siscarguio.gob.bo</a></div>
+      </div>
+    </div>
+    <a href="/servicios/" class="bidon-banner-btn">Ver requisitos</a>
+  </div>
+</div>
+
+
+<!-- STRIP STATS -->
+<div class="stats-strip">
+  <div class="stat-item">
+    <div class="stat-num">24/7</div>
+    <div class="stat-label">DESPACHO</div>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat-item">
+    <div class="stat-num">YPFB</div>
+    <div class="stat-label">HABILITADOS</div>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat-item">
+    <div class="stat-num">Diesel</div>
+    <div class="stat-label">Y GASOLINA</div>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat-item">
+    <div class="stat-num">Contratos</div>
+    <div class="stat-label">INSTITUCIONALES</div>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat-item">
+    <div class="stat-num">La Paz</div>
+    <div class="stat-label">BOLIVIA</div>
+  </div>
+</div>
+
+<!-- SISTEMAS -->
+<section class="section section--alt" id="sistemas">
+  <div class="section-container">
+    <div class="section-header">
+      <span class="section-label">PLATAFORMAS INTERNAS</span>
+      <h2 class="section-title">Sistemas de gestión</h2>
+      <p class="section-sub">Acceso directo a los sistemas operativos de la estación. Requieren credenciales autorizadas.</p>
+    </div>
+    <div class="sistemas-grid">
+      <div class="sistema-card">
+        <div class="sistema-icon sistema-icon--blue">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        </div>
+        <div class="sistema-info">
+          <div class="sistema-name">Sistema 1</div>
+          <div class="sistema-url">p1.eessvolcan.com</div>
+        </div>
+        <span class="sistema-status online">En línea</span>
+        <p class="sistema-desc">Plataforma de gestión operativa de la estación.</p>
+        <a href="http://p1.eessvolcan.com" target="_blank" class="btn btn-sistema">Ingresar →</a>
+      </div>
+      <div class="sistema-card">
+        <div class="sistema-icon sistema-icon--red">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        </div>
+        <div class="sistema-info">
+          <div class="sistema-name">Sistema 2</div>
+          <div class="sistema-url">p2.eessvolcan.com</div>
+        </div>
+        <span class="sistema-status online">En línea</span>
+        <p class="sistema-desc">Módulo de reportes y administración interna.</p>
+        <a href="http://p2.eessvolcan.com" target="_blank" class="btn btn-sistema">Ingresar →</a>
+      </div>
+      <div class="sistema-card">
+        <div class="sistema-icon sistema-icon--green">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </div>
+        <div class="sistema-info">
+          <div class="sistema-name">Sistema Interno</div>
+          <div class="sistema-url">p3.eessvolcan.com</div>
+        </div>
+        <span class="sistema-status online">En línea</span>
+        <p class="sistema-desc">Acceso restringido — solo personal autorizado.</p>
+        <a href="http://p3.eessvolcan.com" target="_blank" class="btn btn-sistema">Ingresar →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section class="section" id="servicios-home">
+  <div class="section-container">
+    <div class="section-header">
+      <span class="section-label">SERVICIOS</span>
+      <h2 class="section-title">¿Qué ofrecemos?</h2>
+    </div>
+    <div class="servicios-grid">
+      <div class="servicio-card">
+        <div class="servicio-num">01</div>
+        <h3 class="servicio-title">Suministro Continuo y Garantizado 24/7</h3>
+        <p class="servicio-desc">Brindamos el servicio de despacho de Diésel Oil y Gasolinas al público en general las 24 horas del día, los 7 días de la semana, de manera ininterrumpida. Nuestras operaciones de atención personalizada en islas de carga están enmarcadas en la provisión programada que realiza YPFB.</p>
+      </div>
+      <div class="servicio-card">
+        <div class="servicio-num">02</div>
+        <h3 class="servicio-title">Contratos institucionales</h3>
+        <p class="servicio-desc">Formalizamos acuerdos de suministro para empresas, cooperativas e instituciones del Estado bajo la normativa de la ANH, YPFB y la legislación boliviana vigente. El proceso incluye análisis de requerimiento, cotización formal, gestión documental y protocolización del contrato con activación inmediata.</p>
+      </div>
+      <div class="servicio-card">
+        <div class="servicio-num">03</div>
+        <h3 class="servicio-title">Suministro a flota</h3>
+        <p class="servicio-desc">Gestionamos el suministro para flotas vehiculares con registro por unidad, control de despacho por placa, reportes de consumo y flujo optimizado en mangueras dispensadoras. Todo bajo normativa ANH y YPFB vigente.</p>
+      </div>
+      <div class="servicio-card">
+        <div class="servicio-num">04</div>
+        <h3 class="servicio-title">Provisión de Diesel Oil</h3>
+        <p class="servicio-desc">Provisión de Diesel Oil para usuarios directos: maquinaria pesada, equipos de construcción, generadores industriales y transporte de carga. Operamos bajo el marco regulatorio de la ANH y normativa boliviana vigente con condiciones de suministro competitivas.</p>
+      </div>
+    </div>
+    <div class="section-cta">
+      <a href="{% url 'servicios' %}" class="btn btn-primary">Ver todos los servicios</a>
+    </div>
+  </div>
+</section>
+
+<!-- NOSOTROS PREVIEW -->
+<section class="section section--dark" id="nosotros-home">
+  <div class="section-container nosotros-layout">
+    <div class="nosotros-text">
+      <span class="section-label section-label--light">NOSOTROS</span>
+      <h2 class="section-title section-title--light">VOLCAN: Respaldo Institucional y Trayectoria</h2>
+      <p>Somos una estación de servicios habilitada y operativa en La Paz, Bolivia, comprometida con el despacho responsable de combustibles bajo los marcos regulatorios de la ANH y YPFB. Nuestra operación garantiza un abastecimiento continuo, transparente y documentado para el consumidor final y el sector corporativo.</p>
+      <p></p>
+      <ul class="nosotros-list">
+        <li>Registro y habilitación vigente ante ANH</li>
+        <li>Facturación electrónica inmediata, comercial y transparente</li>
+        <li>Equipo técnico especializado en normativa y seguridad industrial</li>
+        <li>Capacidad logística para contratos y suministro a grandes flotas</li>
+      </ul>
+      <a href="{% url 'nosotros' %}" class="btn btn-outline-light">Conocer más</a>
+    </div>
+    <div class="nosotros-card">
+      <div class="logo-oval logo-oval--lg">
+        <span class="logo-top">ESTACIÓN DE SERVICIOS</span>
+        <span class="logo-main">VOLCAN</span>
+        <span class="logo-bottom">DISTRIBUIDORA DE DIESEL Y GASOLINA</span>
+      </div>
+      <div class="nosotros-address">
+        <strong>{{ contacto.direccion }}</strong><br>
+        {{ contacto.ciudad }}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO RÁPIDO -->
+<section class="section" id="contacto-home">
+  <div class="section-container">
+    <div class="section-header">
+      <span class="section-label">CONTACTO</span>
+      <h2 class="section-title">Encuéntrenos</h2>
+    </div>
+    <div class="contacto-grid">
+      <div class="contacto-card">
+        <div class="contacto-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div class="contacto-label">Dirección</div>
+        <div class="contacto-value">{{ contacto.direccion }}</div>
+        <div class="contacto-sub">{{ contacto.ciudad }}</div>
+      </div>
+      <div class="contacto-card">
+        <div class="contacto-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.36 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21 16.92z"/></svg>
+        </div>
+        <div class="contacto-label">Teléfonos</div>
+        <div class="contacto-value">{% for t in contacto.telefonos %}{{ t }}{% if not forloop.last %} · {% endif %}{% endfor %}</div>
+        <div class="contacto-sub">Atención comercial y contratos</div>
+      </div>
+      <div class="contacto-card">
+        <div class="contacto-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </div>
+        <div class="contacto-label">Correo</div>
+        <div class="contacto-value"><a href="mailto:{{ contacto.email }}">{{ contacto.email }}</a></div>
+        <div class="contacto-sub">Consultas y propuestas B2B</div>
+      </div>
+      <div class="contacto-card">
+        <div class="contacto-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <div class="contacto-label">DESPACHO EN ISLAS</div>
+        <div class="contacto-value">{{ contacto.horario_despacho }}</div>
+        <div class="contacto-sub">Todos los días sin excepción</div>
+        <div class="contacto-label" style="margin-top:10px">OFICINAS ADMINISTRATIVAS</div>
+        <div class="contacto-sub">Lun – Vie: 8:30 – 12:30 · 14:30 – 18:30</div>
+        <div class="contacto-sub">Sábados: 9:00 – 13:00</div>
+      </div>
+    </div>
+    <div class="mapa-placeholder">
+      <div class="mapa-inner">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span>Mapa Google Maps — Av. Montes Nº 101, Zona San Sebastián, La Paz</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

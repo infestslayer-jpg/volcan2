@@ -1,0 +1,109 @@
+{% extends 'volcan/base.html' %}
+{% load static %}
+{% block title %}Panel Operador — Estación Volcán{% endblock %}
+{% block content %}
+
+<section class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="page-hero-diagonal"></div>
+  <div class="page-hero-container">
+    <span class="section-label section-label--light">PANEL OPERADOR</span>
+    <h1 class="page-hero-title">Estado de combustible</h1>
+    <p class="page-hero-sub">Actualice el nivel de tanques y estado de filas en cada playa.</p>
+    <form method="post" action="{% url 'logout' %}" style="display:inline;margin-top:1rem">{% csrf_token %}<button type="submit" class="btn btn-outline">Cerrar sesion</button></form>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-container">
+
+    {% if mensaje %}
+    <div class="operador-mensaje">✅ {{ mensaje }}</div>
+    {% endif %}
+
+    <div class="operador-grid">
+
+      {% for playa_obj, playa_nombre in operador_playas %}
+      <div class="operador-card">
+        <h2 class="operador-playa-title">{{ playa_nombre }}</h2>
+        <form method="post">
+          {% csrf_token %}
+          <input type="hidden" name="playa" value="{{ playa_obj.playa }}">
+
+          <div class="operador-section">
+            <h3 class="operador-section-title">🛢 Diesel Oil — 4 mangueras</h3>
+            <div class="operador-field">
+              <label>Nivel del tanque: <strong id="diesel-val-{{ playa_obj.playa }}">{{ playa_obj.diesel_nivel }}%</strong></label>
+              <input type="range" name="diesel_nivel" min="0" max="100" value="{{ playa_obj.diesel_nivel }}"
+                oninput="document.getElementById('diesel-val-{{ playa_obj.playa }}').textContent=this.value+'%'"
+                class="operador-range diesel-range">
+            </div>
+            <div class="operador-field">
+              <label>Estado:</label>
+              <select name="diesel_estado" class="operador-select">
+                {% for val, label in estado_choices %}
+                <option value="{{ val }}" {% if playa_obj.diesel_estado == val %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="operador-field">
+              <label>Fila Diesel:</label>
+              <select name="fila_diesel" class="operador-select">
+                {% for val, label in fila_choices %}
+                <option value="{{ val }}" {% if playa_obj.fila_diesel == val %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+              </select>
+            </div>
+          </div>
+
+          <div class="operador-section">
+            <h3 class="operador-section-title">⛽ Gasolina — 8 mangueras</h3>
+            <div class="operador-field">
+              <label>Nivel del tanque: <strong id="gas-val-{{ playa_obj.playa }}">{{ playa_obj.gasolina_nivel }}%</strong></label>
+              <input type="range" name="gasolina_nivel" min="0" max="100" value="{{ playa_obj.gasolina_nivel }}"
+                oninput="document.getElementById('gas-val-{{ playa_obj.playa }}').textContent=this.value+'%'"
+                class="operador-range gas-range">
+            </div>
+            <div class="operador-field">
+              <label>Estado:</label>
+              <select name="gasolina_estado" class="operador-select">
+                {% for val, label in estado_choices %}
+                <option value="{{ val }}" {% if playa_obj.gasolina_estado == val %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="operador-field">
+              <label>Fila Gasolina:</label>
+              <select name="fila_gasolina" class="operador-select">
+                {% for val, label in fila_choices %}
+                <option value="{{ val }}" {% if playa_obj.fila_gasolina == val %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+              </select>
+            </div>
+          </div>
+
+          <div class="operador-section">
+            <h3 class="operador-section-title">🚗 Estado de fila</h3>
+            <div class="operador-field">
+              <select name="fila" class="operador-select">
+                {% for val, label in fila_choices %}
+                <option value="{{ val }}" {% if playa_obj.fila == val %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+              </select>
+            </div>
+          </div>
+
+          <div class="operador-footer">
+            <span class="operador-updated">Última actualización: {{ playa_obj.actualizado|date:"d/m/Y H:i" }}</span>
+            <button type="submit" class="btn btn-primary">Actualizar playa</button>
+          </div>
+
+        </form>
+      </div>
+      {% endfor %}
+
+    </div>
+  </div>
+</section>
+
+{% endblock %}

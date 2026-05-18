@@ -1,0 +1,208 @@
+{% extends 'volcan/base.html' %}
+{% load static %}
+{% block title %}Contratos — Estación de Servicios Volcán{% endblock %}
+{% block content %}
+
+<section class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="page-hero-diagonal"></div>
+  <div class="page-hero-container">
+    <span class="section-label section-label--light">CONTRATOS</span>
+    <h1 class="page-hero-title">Contratos de suministro</h1>
+    <p class="page-hero-sub">Acuerdos formales de abastecimiento de combustible para empresas, cooperativas e instituciones del Estado bajo normativa ANH y YPFB.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-container">
+    <div class="section-header">
+      <span class="section-label">MODALIDADES</span>
+      <h2 class="section-title">Tipos de contrato disponibles</h2>
+    </div>
+    <div class="contratos-grid">
+      <div class="contrato-card">
+        <div class="contrato-header contrato-header--blue">
+          <div class="contrato-tipo">Contrato de suministro</div>
+          <div class="contrato-subtipo">Empresas y organizaciones</div>
+        </div>
+        <ul class="contrato-features">
+          <li>Acuerdo de suministro continuo y documentado</li>
+          <li>Volumen mensual acordado según requerimiento</li>
+          <li>Cumplimiento normativo ANH y YPFB</li>
+        </ul>
+        <a href="{% url 'contacto' %}" class="btn btn-primary" style="width:100%;margin-top:auto">Solicitar información</a>
+      </div>
+      <div class="contrato-card contrato-card--featured">
+        <div class="contrato-badge">Más solicitado</div>
+        <div class="contrato-header contrato-header--red">
+          <div class="contrato-tipo">Suministro a flota</div>
+          <div class="contrato-subtipo">Flotas vehiculares</div>
+        </div>
+        <ul class="contrato-features">
+          <li>Registro por unidad vehicular</li>
+          <li>Control de despacho por placa</li>
+          <li>Reportes de consumo detallados</li>
+          <li>Factura por vehículo o consolidada</li>
+          <li>Flujo optimizado en mangueras dispensadoras</li>
+        </ul>
+        <a href="{% url 'contacto' %}" class="btn btn-primary" style="width:100%;margin-top:auto">Solicitar información</a>
+      </div>
+      <div class="contrato-card">
+        <div class="contrato-header contrato-header--navy">
+          <div class="contrato-tipo">Contrato institucional</div>
+          <div class="contrato-subtipo">Entidades del Estado</div>
+        </div>
+        <ul class="contrato-features">
+          <li>Compatible con procesos de contratación estatal</li>
+          <li>Documentación para licitaciones públicas</li>
+          <li>Permisos vigentes ANH y YPFB</li>
+          <li>Informes para auditoría interna</li>
+          <li>Tarifas sujetas a normativa regulada vigente</li>
+        </ul>
+        <a href="{% url 'contacto' %}" class="btn btn-primary" style="width:100%;margin-top:auto">Solicitar información</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="section-container">
+    <div class="section-header">
+      <span class="section-label">PROCESO</span>
+      <h2 class="section-title">Proceso de alianza estratégica y suministro</h2>
+      <p class="section-sub">Hemos simplificado nuestros procesos para que el abastecimiento de su flota o industria sea inmediato. Nuestro equipo administrativo le brindará asesoramiento personalizado.</p>
+    </div>
+    <div class="proceso-vertical">
+
+      <div class="paso-v">
+        <div class="paso-v-left">
+          <div class="paso-v-num">1</div>
+          <div class="paso-v-line"></div>
+        </div>
+        <div class="paso-v-content">
+          <h3 class="paso-v-title">Requerimiento de suministro</h3>
+          <p class="paso-v-desc">Inicie el proceso contactando a nuestra unidad comercial. Para brindarle una solución a medida requerimos la proyección de consumo mensual, el tipo de producto (Diesel Oil o Gasolina) y el punto de destino o modalidad de retiro.</p>
+          <div class="paso-v-nota"><strong>Nota técnica:</strong> Evaluamos si su consumo requiere una modalidad de cliente directo o compra por volumen.</div>
+        </div>
+      </div>
+
+      <div class="paso-v">
+        <div class="paso-v-left">
+          <div class="paso-v-num">2</div>
+          <div class="paso-v-line"></div>
+        </div>
+        <div class="paso-v-content">
+          <h3 class="paso-v-title">Análisis de oferta comercial</h3>
+          <p class="paso-v-desc">Nuestro equipo técnico analiza su solicitud considerando la normativa vigente. Le entregaremos una cotización formal donde se detallan los términos de pago y la documentación requerida.</p>
+        </div>
+      </div>
+
+      <div class="paso-v">
+        <div class="paso-v-left">
+          <div class="paso-v-num">3</div>
+          <div class="paso-v-line"></div>
+        </div>
+        <div class="paso-v-content">
+          <h3 class="paso-v-title">Gestión de documentación</h3>
+          <p class="paso-v-desc">En cumplimiento con las normativas de la ANH (Agencia Nacional de Hidrocarburos), YPFB y normativas bolivianas vigentes, procedemos a la gestión documental para la firma del contrato y/o requerimiento.</p>
+        </div>
+      </div>
+
+      <div class="paso-v paso-v--last">
+        <div class="paso-v-left">
+          <div class="paso-v-num">4</div>
+        </div>
+        <div class="paso-v-content">
+          <h3 class="paso-v-title">Protocolización y alta de servicio</h3>
+          <p class="paso-v-desc">Finalizamos con la suscripción del contrato. Una vez firmado, procedemos al registro en nuestro sistema:</p>
+          <ul class="paso-v-list">
+            <li><strong>Unidades autorizadas:</strong> Registro de placas de vehículos habilitados</li>
+            <li><strong>Activación inmediata:</strong> Se habilita su contrato para el inicio de despachos</li>
+            <li><strong>Entrega de vales:</strong> Según el tipo de contrato se emitirán los vales respectivos para que los vehículos puedan operar</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="whatsapp-cta">
+      <div class="whatsapp-cta-text">
+        <strong>¿Desea iniciar un contrato de suministro?</strong>
+        <span>Nuestro asesor comercial le guía en todo el proceso</span>
+      </div>
+      <a href="https://wa.me/59178788857?text=Hola,%20deseo%20información%20sobre%20contratos%20de%20suministro%20de%20combustible" target="_blank" class="btn-whatsapp">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Iniciar habilitación vía WhatsApp
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-container">
+    <div class="section-header">
+      <span class="section-label">REQUISITOS</span>
+      <h2 class="section-title">Requisitos básicos de vinculación</h2>
+      <p class="section-sub">Solo necesitamos la documentación esencial según su categoría para iniciar el proceso.</p>
+    </div>
+    <div class="requisitos-grid">
+      <div class="requisito-group">
+        <h3 class="requisito-grupo-title">Empresas e instituciones</h3>
+        <ul class="requisito-list">
+          <li>Documentación legal vigente (NIT y SEPREC)</li>
+          <li>Acreditación del representante legal</li>
+          <li>Cédula de identidad del representante</li>
+          <li>Planilla de unidades si aplica</li>
+          <li>Proyección de consumo mensual</li>
+        </ul>
+      </div>
+      <div class="requisito-group">
+        <h3 class="requisito-grupo-title">Sector público</h3>
+        <ul class="requisito-list">
+          <li>Coordinamos directamente con su unidad administrativa</li>
+          <li>Cumplimiento de normativa vigente ANH y YPFB</li>
+          <li>NIT institucional</li>
+          <li>Designación del responsable de compras</li>
+          <li>Cédula de identidad del responsable</li>
+        </ul>
+      </div>
+      <div class="requisito-group">
+        <h3 class="requisito-grupo-title">Flota vehicular</h3>
+        <ul class="requisito-list">
+          <li>Documentación legal vigente (NIT y SEPREC)</li>
+          <li>Listado de placas autorizadas</li>
+          <li>Conductor autorizado por vehículo</li>
+          <li>Tipo de combustible requerido</li>
+          <li>Proyección de consumo por unidad</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="whatsapp-cta whatsapp-cta--bottom">
+      <a href="https://wa.me/59178788857?text=Hola,%20deseo%20información%20sobre%20contratos%20de%20suministro%20de%20combustible" target="_blank" class="btn-whatsapp btn-whatsapp--lg">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Hablar con un asesor comercial
+      </a>
+      <p class="whatsapp-horario">Asesor comercial disponible en horario de oficina · +591 78788857</p>
+    </div>
+
+  </div>
+</section>
+
+<section class="section section--dark">
+  <div class="section-container">
+    <div class="cta-band cta-band--dark">
+      <div class="cta-band-text">
+        <h2 class="cta-band-title cta-band-title--light">¿Listo para iniciar el proceso?</h2>
+        <p style="color:rgba(255,255,255,0.7)">Escríbanos o llámenos. Le respondemos en horario de oficinas administrativas.</p>
+      </div>
+      <div class="cta-band-btns">
+        <a href="{% url 'contacto' %}" class="btn btn-primary">Contactar ahora</a>
+        <a href="mailto:{{ contacto.email }}" class="btn btn-outline">{{ contacto.email }}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,156 @@
+{% extends 'volcan/base.html' %}
+{% load static %}
+{% block title %}Contacto — Estación de Servicios Volcán{% endblock %}
+{% block content %}
+
+<section class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="page-hero-diagonal"></div>
+  <div class="page-hero-container">
+    <span class="section-label section-label--light">CONTACTO</span>
+    <h1 class="page-hero-title">Encuéntrenos</h1>
+    <p class="page-hero-sub">Estamos en La Paz, Bolivia. Despachos 24/7 y atención administrativa en horario de oficina.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-container">
+    <div class="contacto-layout">
+
+      <!-- DATOS + FORMULARIO -->
+      <div class="contacto-left">
+
+        <!-- Datos de contacto -->
+        <div class="contacto-datos">
+          <h2 class="contacto-section-title">Datos de contacto</h2>
+          <div class="dato-item">
+            <div class="dato-icon dato-icon--blue">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <div class="dato-label">Dirección</div>
+              <div class="dato-value">{{ contacto.direccion }}</div>
+              <div class="dato-sub">{{ contacto.ciudad }}</div>
+            </div>
+          </div>
+          <div class="dato-item">
+            <div class="dato-icon dato-icon--blue">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.36 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21 16.92z"/></svg>
+            </div>
+            <div>
+              <div class="dato-label">Teléfonos</div>
+              <div class="dato-value">{% for t in contacto.telefonos %}{{ t }}{% if not forloop.last %} · {% endif %}{% endfor %}</div>
+              <div class="dato-sub">Atención comercial y contratos</div>
+            </div>
+          </div>
+          <div class="dato-item">
+            <div class="dato-icon dato-icon--blue">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div>
+              <div class="dato-label">Correo electrónico</div>
+              <div class="dato-value"><a href="mailto:{{ contacto.email }}">{{ contacto.email }}</a></div>
+              <div class="dato-sub">Consultas, propuestas B2B y contratos</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Horarios -->
+        <div class="horarios-box">
+          <h2 class="contacto-section-title">Horarios de atención</h2>
+          <div class="horario-row horario-row--highlight">
+            <span class="horario-tipo">Despacho de combustible</span>
+            <span class="horario-valor horario-247">24/7</span>
+          </div>
+          <div class="horario-divider"></div>
+          <div class="horario-row">
+            <span class="horario-tipo">Oficinas administrativas</span>
+          </div>
+          <div class="horario-sub-row">
+            <span class="horario-dia">Lunes a Viernes</span>
+            <span class="horario-hora">8:30 – 12:30 · 14:30 – 18:30</span>
+          </div>
+          <div class="horario-sub-row">
+            <span class="horario-dia">Sábados</span>
+            <span class="horario-hora">9:00 – 13:00</span>
+          </div>
+          <div class="horario-sub-row">
+            <span class="horario-dia">Domingos y feriados</span>
+            <span class="horario-hora horario-cerrado">Oficinas cerradas</span>
+          </div>
+        </div>
+
+        <!-- Formulario -->
+        <div class="contacto-form-wrap">
+          <h2 class="contacto-section-title">Envíenos un mensaje</h2>
+          <form class="contacto-form" method="post" action="#">
+            {% csrf_token %}
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="nombre">Nombre completo</label>
+                <input type="text" id="nombre" name="nombre" class="form-input" placeholder="Su nombre" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="empresa">Empresa / Institución</label>
+                <input type="text" id="empresa" name="empresa" class="form-input" placeholder="Opcional">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="email">Correo electrónico</label>
+                <input type="email" id="email" name="email" class="form-input" placeholder="su@correo.com" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="telefono">Teléfono</label>
+                <input type="tel" id="telefono" name="telefono" class="form-input" placeholder="Opcional">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="asunto">Asunto</label>
+              <select id="asunto" name="asunto" class="form-input">
+                <option value="">Seleccione un asunto</option>
+                <option value="contrato">Contrato de suministro</option>
+                <option value="flota">Suministro a flota</option>
+                <option value="institucional">Contrato institucional</option>
+                <option value="consulta">Consulta general</option>
+                <option value="otro">Otro</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="mensaje">Mensaje</label>
+              <textarea id="mensaje" name="mensaje" class="form-input form-textarea" placeholder="Describa su consulta o requerimiento..." required rows="5"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary form-submit">Enviar mensaje</button>
+          </form>
+        </div>
+
+      </div>
+
+      <!-- MAPA -->
+      <div class="contacto-right">
+        <h2 class="contacto-section-title">Ubicación</h2>
+        <div class="mapa-embed-container">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3825.4!2d-68.1193!3d-16.5!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sAv.+Montes+101+La+Paz+Bolivia!5e0!3m2!1ses!2sbo!4v1234567890"
+            width="100%"
+            height="100%"
+            style="border:0;"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Ubicación Estación de Servicios Volcán">
+          </iframe>
+        </div>
+        <div class="mapa-address-box">
+          <strong>Estación de Servicios Volcán</strong><br>
+          Av. Montes Nº 101, Zona San Sebastián<br>
+          La Paz, Bolivia<br>
+          <a href="https://maps.google.com/?q=Av+Montes+101+La+Paz+Bolivia" target="_blank" class="mapa-link">Abrir en Google Maps →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{% endblock %}
