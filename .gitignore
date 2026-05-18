@@ -1,0 +1,23 @@
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Archivos de entorno
+.env
+*.env
+
+# Node modules
+node_modules/
+
+# Archivos temporales
+*.tmp
+*.log
+
+# RAW photos (demasiado pesadas para git normal)
+assets/*.DNG
+assets/*.RAW
+assets/*.raw
+
+# Archivos de scraps
+scraps/

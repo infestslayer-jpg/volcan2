@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Estación de Servicios Volcán</title>
+<link rel="stylesheet" href="styles-v1.css">
+</head>
+<body data-scene="hero">
+
+<!-- ============================================
+     FONDO ANIMADO POR ESCENAS
+     ============================================ -->
+<div class="scene-bg" aria-hidden="true">
+  <div class="scene-grid"></div>
+  <div class="scene-skyline"></div>
+  <div class="steam steam-1"></div>
+  <div class="steam steam-2"></div>
+  <div class="steam steam-3"></div>
+  <div class="scene-particles"></div>
+</div>
+
+<!-- ============================================
+     NAV
+     ============================================ -->
+<nav class="nav">
+  <a href="#hero" class="logo">
+    <span class="logo-mark">
+      <svg viewBox="0 0 36 36" fill="none">
+        <path d="M 18 4 L 32 30 L 4 30 Z" fill="#e8742a"/>
+        <path d="M 18 14 L 26 28 L 10 28 Z" fill="#ffa54a"/>
+        <path d="M 18 22 L 22 28 L 14 28 Z" fill="#f5d23a"/>
+        <circle cx="18" cy="6" r="2" fill="#ff5a1a"/>
+      </svg>
+    </span>
+    <span class="logo-text">
+      <span class="lt-1">VOLCÁN</span>
+      <span class="lt-2">EST. DE SERVICIOS</span>
+    </span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#hero">Inicio</a></li>
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#combustibles">Combustibles</a></li>
+    <li><a href="#flotas">Flotas</a></li>
+    <li><a href="#ubicaciones">Ubicaciones</a></li>
+    <li><a href="#promociones">Promos</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <div class="nav-cta">
+    <a href="#flotas" class="btn btn-ghost">Empresa</a>
+    <a href="#contacto" class="btn btn-primary">Carga ahora</a>
+  </div>
+</nav>
+
+<!-- ============================================
+     INDICADOR LATERAL DE ESCENAS
+     ============================================ -->
+<div class="scene-indicator">
+  <div class="scene-dot active" data-scene="hero" data-label="Inicio"></div>
+  <div class="scene-dot" data-scene="servicios" data-label="Servicios"></div>
+  <div class="scene-dot" data-scene="combustibles" data-label="Combustibles"></div>
+  <div class="scene-dot" data-scene="flotas" data-label="Flotas"></div>
+  <div class="scene-dot" data-scene="ubicaciones" data-label="Ubicaciones"></div>
+  <div class="scene-dot" data-scene="promociones" data-label="Promos"></div>
+  <div class="scene-dot" data-scene="contacto" data-label="Contacto"></div>
+</div>
+
+<!-- ============================================
+     HERO
+     ============================================ -->
+<section id="hero" class="section hero" data-scene-name="hero" data-screen-label="01 Hero">
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-meta reveal">
+        <span class="dot"></span>
+        <span>Est. 1987</span>
+        <span>· Red nacional</span>
+        <span>· 24 / 7</span>
+      </div>
+      <h1 class="hero-headline reveal">
+        <span class="stencil">Combustible</span>
+        <span class="stencil">que mueve</span>
+        <span class="accent">tu mundo.</span>
+      </h1>
+      <p class="hero-lead reveal">
+        Una red de estaciones diseñadas para conductores exigentes, flotas y trabajo pesado. Calidad certificada, atención 24 horas y tecnología que cuida tu motor.
+      </p>
+      <div class="hero-ctas reveal">
+        <a href="#combustibles" class="btn btn-primary">Ver combustibles</a>
+        <a href="#ubicaciones" class="btn btn-ghost">Encuentra tu estación</a>
+      </div>
+    </div>
+
+    <div class="hero-visual reveal">
+      <div class="video-placeholder"></div>
+      <div class="video-overlay-label">
+        <span class="rec"></span>
+        <span>LIVE · CAM 04</span>
+      </div>
+      <div class="video-play" role="button" aria-label="Reproducir video"></div>
+      <div class="video-frame-info">
+        <span>VOLCAN · NORTE</span>
+        <span>04:21 / 02:38:14</span>
+      </div>
+      <div class="video-scanlines"></div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="hero-stats reveal">
+      <div class="hero-stat">
+        <div class="val"><em>38</em></div>
+        <div class="lbl">Estaciones operativas</div>
+      </div>
+      <div class="hero-stat">
+        <div class="val"><em>2.4M</em></div>
+        <div class="lbl">Litros despachados / día</div>
+      </div>
+      <div class="hero-stat">
+        <div class="val"><em>1.8K</em></div>
+        <div class="lbl">Flotas activas</div>
+      </div>
+      <div class="hero-stat">
+        <div class="val"><em>24/7</em></div>
+        <div class="lbl">Operación continua</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="hazard-stripe"></div>
+
+<!-- ============================================
+     SERVICIOS
+     ============================================ -->
+<section id="servicios" class="section" data-scene-name="servicios" data-screen-label="02 Servicios">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-tag">// 02 · Lo que ofrecemos</div>
+      <h2 class="section-title">Servicios <em>integrales</em><br>en cada parada.</h2>
+      <p class="section-lead">Más que combustible: una operación completa pensada para que llegues más lejos y tu vehículo dure más.</p>
+    </div>
+
+    <div class="services-grid">
+      <div class="service reveal">
+        <div class="service-num">// 01</div>
+        <div class="service-icon">
+          <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M 14 8 L 14 50 L 32 50 L 32 8 Z"/>
+            <rect x="18" y="14" width="10" height="14"/>
+            <path d="M 32 18 L 40 18 L 40 36 L 44 36"/>
+            <circle cx="46" cy="36" r="3"/>
+            <path d="M 14 50 L 14 52 M 32 50 L 32 52"/>
+          </svg>
+        </div>
+        <h3>Combustibles Premium</h3>
+        <p>Diésel B5, Gasolina 95 y 97 con aditivos de última generación. Limpiamos tu motor mientras cargas.</p>
+        <a href="#combustibles" class="service-link">Conocer más</a>
+      </div>
+
+      <div class="service reveal">
+        <div class="service-num">// 02</div>
+        <div class="service-icon">
+          <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="28" cy="28" r="20"/>
+            <circle cx="28" cy="28" r="10"/>
+            <path d="M 28 8 L 28 18 M 28 38 L 28 48 M 8 28 L 18 28 M 38 28 L 48 28"/>
+            <path d="M 14 14 L 20 20 M 36 36 L 42 42 M 14 42 L 20 36 M 36 20 L 42 14"/>
+          </svg>
+        </div>
+        <h3>Lubricentro</h3>
+        <p>Cambio de aceite, filtros y revisión técnica en menos de 30 minutos. Aceites sintéticos y semi-sintéticos.</p>
+        <a href="#contacto" class="service-link">Reservar turno</a>
+      </div>
+
+      <div class="service reveal">
+        <div class="service-num">// 03</div>
+        <div class="service-icon">
+          <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M 8 38 L 8 22 Q 8 18 12 18 L 36 18 Q 40 18 40 22 L 40 38"/>
+            <circle cx="16" cy="40" r="4"/>
+            <circle cx="32" cy="40" r="4"/>
+            <path d="M 40 26 L 48 26 L 48 34 L 40 34"/>
+            <path d="M 14 18 L 16 12 L 32 12 L 34 18"/>
+          </svg>
+        </div>
+        <h3>Lavado Vehicular</h3>
+        <p>Túnel automático y lavado a mano. Detallado interior, encerado, motor y chasis. Reciclamos el 80% del agua.</p>
+        <a href="#contacto" class="service-link">Ver opciones</a>
+      </div>
+
+      <div class="service reveal">
+        <div class="service-num">// 04</div>
+        <div class="service-icon">
+          <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2.5">
+            <rect x="10" y="14" width="36" height="28" rx="2"/>
+            <path d="M 10 22 L 46 22"/>
+            <path d="M 16 30 L 22 30 M 26 30 L 32 30 M 36 30 L 42 30"/>
+            <circle cx="40" cy="38" r="2" fill="currentColor"/>
+          </svg>
+        </div>
+        <h3>Minimarket 24h</h3>
+        <p>Snacks, bebidas, café recién hecho, productos básicos y cargadores. Abierto siempre, también en feriados.</p>
+        <a href="#contacto" class="service-link">Ver catálogo</a>
+      </div>
+
+      <div class="service reveal">
+        <div class="service-num">// 05</div>
+        <div class="service-icon">
+          <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M 12 44 L 12 24 L 28 12 L 44 24 L 44 44 Z"/>
+            <rect x="22" y="30" width="12" height="14"/>
+            <path d="M 28 12 L 28 6"/>
+            <circle cx="28" cy="6" r="2" fill="currentColor"/>
+          </svg>
+        </div>
+        <h3>Carga Eléctrica</h3>
+        <p>Estaciones de carga rápida DC en sucursales seleccionadas. Compatible con todos los estándares actuales.</p>
+        <a href="#ubicaciones" class="service-link">Sucursales</a>
+      </div>
+
+      <div class="service reveal">
+        <div class="service-num">// 06</div>
+        <div class="service-icon">
+          <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2.5">
+            <rect x="8" y="12" width="40" height="32" rx="2"/>
+            <path d="M 8 20 L 48 20"/>
+            <circle cx="14" cy="16" r="1" fill="currentColor"/>
+            <circle cx="18" cy="16" r="1" fill="currentColor"/>
+            <path d="M 16 30 L 24 36 L 40 26"/>
+          </svg>
+        </div>
+        <h3>App Volcán</h3>
+        <p>Paga sin bajarte del auto, acumula puntos y mira el precio del combustible en tiempo real desde tu celular.</p>
+        <a href="#contacto" class="service-link">Descargar</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="hazard-stripe"></div>
+
+<!-- ============================================
+     COMBUSTIBLES
+     ============================================ -->
+<section id="combustibles" class="section" data-scene-name="combustibles" data-screen-label="03 Combustibles">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-tag">// 03 · Línea de productos</div>
+      <h2 class="section-title">Combustible <em>certificado</em><br>litro por litro.</h2>
+      <p class="section-lead">Cada gota pasa por control de calidad. Trazabilidad desde la refinería hasta tu tanque.</p>
+    </div>
+
+    <div class="fuels">
+      <div class="fuel-list reveal">
+        <div class="fuel active" data-price="5.42" data-name="Volcán Diésel B5" data-angle="20">
+          <div class="fuel-code">F · 01</div>
+          <div class="fuel-name">Diésel B5 Premium<small>Aditivado · ultra bajo en azufre</small></div>
+          <div class="fuel-octane"><strong>B5</strong>Biodiesel</div>
+          <div class="fuel-price">5.42<small>S/ × LITRO</small></div>
+        </div>
+        <div class="fuel" data-price="6.18" data-name="Volcán Súper 95" data-angle="60">
+          <div class="fuel-code">F · 02</div>
+          <div class="fuel-name">Gasolina Súper 95<small>Para motores estándar</small></div>
+          <div class="fuel-octane"><strong>95</strong>Octanos</div>
+          <div class="fuel-price">6.18<small>S/ × LITRO</small></div>
+        </div>
+        <div class="fuel" data-price="6.74" data-name="Volcán Power 97" data-angle="95">
+          <div class="fuel-code">F · 03</div>
+          <div class="fuel-name">Gasolina Power 97<small>Alta performance · aditivada</small></div>
+          <div class="fuel-octane"><strong>97</strong>Octanos</div>
+          <div class="fuel-price">6.74<small>S/ × LITRO</small></div>
+        </div>
+        <div class="fuel" data-price="3.89" data-name="Volcán GNV" data-angle="-30">
+          <div class="fuel-code">F · 04</div>
+          <div class="fuel-name">GNV<small>Gas natural vehicular</small></div>
+          <div class="fuel-octane"><strong>CNG</strong>Comprimido</div>
+          <div class="fuel-price">3.89<small>S/ × m³</small></div>
+        </div>
+        <div class="fuel" data-price="2.45" data-name="Carga Eléctrica DC" data-angle="-65">
+          <div class="fuel-code">F · 05</div>
+          <div class="fuel-name">Carga rápida DC<small>50 kW · 150 kW</small></div>
+          <div class="fuel-octane"><strong>EV</strong>Eléctrico</div>
+          <div class="fuel-price">2.45<small>S/ × kWh</small></div>
+        </div>
+      </div>
+
+      <div class="pump-visual reveal">
+        <div class="pump-corner tl"></div>
+        <div class="pump-corner tr"></div>
+        <div class="pump-corner bl"></div>
+        <div class="pump-corner br"></div>
+        <div class="pump-meta">PUMP · 04 / READY</div>
+        <div class="gauge">
+          <svg viewBox="0 0 320 320">
+            <defs>
+              <linearGradient id="arc-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#ff5a1a"/>
+                <stop offset="50%" stop-color="#e8742a"/>
+                <stop offset="100%" stop-color="#f5d23a"/>
+              </linearGradient>
+            </defs>
+            <!-- Outer ring -->
+            <circle cx="160" cy="160" r="140" fill="none" stroke="#2a2730" stroke-width="2"/>
+            <circle cx="160" cy="160" r="130" fill="none" stroke="#1a1822" stroke-width="1"/>
+            <!-- Tick marks -->
+            <g stroke="#4a4651" stroke-width="2">
+              <line x1="160" y1="30" x2="160" y2="42"/>
+              <line x1="160" y1="278" x2="160" y2="290"/>
+              <line x1="30" y1="160" x2="42" y2="160"/>
+              <line x1="278" y1="160" x2="290" y2="160"/>
+            </g>
+            <g stroke="#7a7480" stroke-width="1" opacity="0.6">
+              <line x1="160" y1="38" x2="160" y2="46" transform="rotate(30 160 160)"/>
+              <line x1="160" y1="38" x2="160" y2="46" transform="rotate(60 160 160)"/>
+              <line x1="160" y1="38" x2="160" y2="46" transform="rotate(90 160 160)"/>
+              <line x1="160" y1="38" x2="160" y2="46" transform="rotate(120 160 160)"/>
+              <line x1="160" y1="38" x2="160" y2="46" transform="rotate(150 160 160)"/>
+              <line x1="160" y1="38" x2="160" y2="46" transform="rotate(-30 160 160)"/>
+              <line x1="160" y1="38" x2="160" y2="46" transform="rotate(-60 160 160)"/>
+              <line x1="160" y1="38" x2="160" y2="46" transform="rotate(-90 160 160)"/>
+              <line x1="160" y1="38" x2="160" y2="46" transform="rotate(-120 160 160)"/>
+              <line x1="160" y1="38" x2="160" y2="46" transform="rotate(-150 160 160)"/>
+            </g>
+            <!-- Active arc -->
+            <path d="M 60 230 A 130 130 0 1 1 260 230" fill="none" stroke="url(#arc-grad)" stroke-width="6" stroke-linecap="round" opacity="0.4"/>
+            <!-- Needle -->
+            <g class="gauge-needle" style="transform-origin: 160px 160px; transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); transform: rotate(20deg);">
+              <line x1="160" y1="160" x2="160" y2="50" stroke="#ffa54a" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="160" cy="160" r="8" fill="#e8742a"/>
+              <circle cx="160" cy="160" r="3" fill="#07070a"/>
+            </g>
+          </svg>
+          <div class="gauge-readout">
+            <div class="num">5.42</div>
+            <div class="unit">S/ × LITRO</div>
+            <div class="label">Volcán Diésel B5</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="hazard-stripe"></div>
+
+<!-- ============================================
+     FLOTAS
+     ============================================ -->
+<section id="flotas" class="section" data-scene-name="flotas" data-screen-label="04 Flotas">
+  <div class="container">
+    <div class="fleet">
+      <div>
+        <div class="reveal">
+          <div class="section-tag">// 04 · Negocios y flotas</div>
+          <h2 class="section-title">Para los que <em>nunca</em> paran.</h2>
+          <p class="section-lead">Programa empresarial con control de consumo en tiempo real, tarifas preferenciales y atención dedicada para flotas grandes y medianas.</p>
+        </div>
+        <div class="fleet-features reveal">
+          <div class="fleet-feature">
+            <div class="num">01</div>
+            <div>
+              <h4>Tarjeta de flota</h4>
+              <p>Control por vehículo, conductor, ruta y horario. Reportes automáticos al cierre del mes.</p>
+            </div>
+          </div>
+          <div class="fleet-feature">
+            <div class="num">02</div>
+            <div>
+              <h4>Crédito empresarial</h4>
+              <p>Hasta 45 días de plazo para empresas calificadas. Facturación consolidada.</p>
+            </div>
+          </div>
+          <div class="fleet-feature">
+            <div class="num">03</div>
+            <div>
+              <h4>Cobertura nacional</h4>
+              <p>38 estaciones en 14 regiones. Una sola tarjeta funciona en toda la red.</p>
+            </div>
+          </div>
+          <div class="fleet-feature">
+            <div class="num">04</div>
+            <div>
+              <h4>Soporte 24/7</h4>
+              <p>Ejecutivo dedicado, atención inmediata y app de gestión para tu equipo de logística.</p>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top: 36px;" class="reveal">
+          <a href="#contacto" class="btn btn-primary">Quiero ser empresa Volcán</a>
+        </div>
+      </div>
+
+      <div class="fleet-visual reveal">
+        <div class="fleet-img-placeholder"></div>
+        <div class="fleet-img-label">// VIDEO · FLOTA EN OPERACIÓN</div>
+        <div class="video-play" style="position:absolute;"></div>
+        <div class="video-scanlines"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="hazard-stripe"></div>
+
+<!-- ============================================
+     UBICACIONES
+     ============================================ -->
+<section id="ubicaciones" class="section" data-scene-name="ubicaciones" data-screen-label="05 Ubicaciones">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-tag">// 05 · Red de estaciones</div>
+      <h2 class="section-title">38 estaciones. <em>1 sola red</em>.</h2>
+      <p class="section-lead">Estamos donde nos necesitas. Selecciona una sucursal para ver detalles.</p>
+    </div>
+
+    <div class="locations-grid">
+      <div class="location-list reveal">
+        <div class="location active" data-id="1" data-coords="LAT -12.046 · LON -77.043">
+          <div class="location-num">01</div>
+          <div class="location-info">
+            <h4>Volcán Lima Norte</h4>
+            <p>Av. Túpac Amaru 1820 · Independencia</p>
+          </div>
+          <div class="location-status">
+            <span class="status-dot"></span>
+            <span>24/7</span>
+          </div>
+        </div>
+        <div class="location" data-id="2" data-coords="LAT -12.072 · LON -76.992">
+          <div class="location-num">02</div>
+          <div class="location-info">
+            <h4>Volcán La Molina</h4>
+            <p>Av. Javier Prado 5400</p>
+          </div>
+          <div class="location-status">
+            <span class="status-dot"></span>
+            <span>24/7</span>
+          </div>
+        </div>
+        <div class="location" data-id="3" data-coords="LAT -16.398 · LON -71.537">
+          <div class="location-num">03</div>
+          <div class="location-info">
+            <h4>Volcán Arequipa</h4>
+            <p>Variante de Uchumayo 312</p>
+          </div>
+          <div class="location-status">
+            <span class="status-dot"></span>
+            <span>24/7</span>
+          </div>
+        </div>
+        <div class="location" data-id="4" data-coords="LAT -8.110 · LON -79.028">
+          <div class="location-num">04</div>
+          <div class="location-info">
+            <h4>Volcán Trujillo</h4>
+            <p>Av. España 1240</p>
+          </div>
+          <div class="location-status">
+            <span class="status-dot"></span>
+            <span>06–24h</span>
+          </div>
+        </div>
+        <div class="location" data-id="5" data-coords="LAT -13.520 · LON -71.978">
+          <div class="location-num">05</div>
+          <div class="location-info">
+            <h4>Volcán Cusco</h4>
+            <p>Av. La Cultura 2308</p>
+          </div>
+          <div class="location-status">
+            <span class="status-dot"></span>
+            <span>24/7</span>
+          </div>
+        </div>
+        <div class="location" data-id="6" data-coords="LAT -5.194 · LON -80.633">
+          <div class="location-num">06</div>
+          <div class="location-info">
+            <h4>Volcán Piura</h4>
+            <p>Panamericana Norte Km 1010</p>
+          </div>
+          <div class="location-status">
+            <span class="status-dot"></span>
+            <span>24/7</span>
+          </div>
+        </div>
+        <div class="location" data-id="7" data-coords="LAT -12.067 · LON -77.108">
+          <div class="location-num">07</div>
+          <div class="location-info">
+            <h4>Volcán Callao</h4>
+            <p>Av. Faucett 2880</p>
+          </div>
+          <div class="location-status">
+            <span class="status-dot"></span>
+            <span>24/7</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="map-placeholder reveal">
+        <div class="map-bg"></div>
+        <div class="map-roads"></div>
+        <div class="map-coords">LAT -12.046 · LON -77.043</div>
+        <div class="map-label">// RED VOLCÁN · 38 ESTACIONES</div>
+        <div class="map-pin active" data-id="1" style="left: 32%; top: 38%;"></div>
+        <div class="map-pin" data-id="2" style="left: 45%; top: 48%;"></div>
+        <div class="map-pin" data-id="3" style="left: 60%; top: 70%;"></div>
+        <div class="map-pin" data-id="4" style="left: 28%; top: 24%;"></div>
+        <div class="map-pin" data-id="5" style="left: 65%; top: 58%;"></div>
+        <div class="map-pin" data-id="6" style="left: 22%; top: 18%;"></div>
+        <div class="map-pin" data-id="7" style="left: 30%; top: 42%;"></div>
+        <div class="map-pin" style="left: 50%; top: 30%; opacity:0.5;"></div>
+        <div class="map-pin" style="left: 38%; top: 55%; opacity:0.5;"></div>
+        <div class="map-pin" style="left: 72%; top: 45%; opacity:0.5;"></div>
+        <div class="map-pin" style="left: 55%; top: 80%; opacity:0.5;"></div>
+        <div class="map-pin" style="left: 18%; top: 35%; opacity:0.5;"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="hazard-stripe"></div>
+
+<!-- ============================================
+     PROMOCIONES
+     ============================================ -->
+<section id="promociones" class="section" data-scene-name="promociones" data-screen-label="06 Promociones">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-tag">// 06 · Beneficios y promos</div>
+      <h2 class="section-title">Cada carga <em>vale más</em>.</h2>
+      <p class="section-lead">Programa de puntos, descuentos del mes y beneficios para socios. Acumulas con cada carga.</p>
+    </div>
+
+    <div class="promos">
+      <div class="promo promo-big reveal">
+        <div>
+          <div class="promo-tag">// PROMO DEL MES</div>
+          <h3>Carga 50 litros y llévate un lavado completo gratis.</h3>
+          <p>Válido todos los martes y jueves del mes en toda la red. Combinable con tu programa de puntos Volcán Power.</p>
+        </div>
+        <a href="#contacto" class="promo-cta">Activar promoción</a>
+        <div class="promo-stencil">50L</div>
+      </div>
+
+      <div class="promo reveal">
+        <div>
+          <div class="promo-tag">// SOCIOS POWER</div>
+          <h3>2x1 en café del minimarket.</h3>
+          <p>Para socios Volcán Power, todo el día, todos los días.</p>
+        </div>
+        <a href="#contacto" class="promo-cta">Ver beneficios</a>
+      </div>
+
+      <div class="promo reveal">
+        <div>
+          <div class="promo-tag">// FLOTAS</div>
+          <h3>−15% en lubricantes corporativos.</h3>
+          <p>Programa empresarial. Mínimo 5 vehículos activos.</p>
+        </div>
+        <a href="#flotas" class="promo-cta">Programa flotas</a>
+      </div>
+
+      <div class="promo reveal">
+        <div>
+          <div class="promo-tag">// EV / NUEVO</div>
+          <h3>Primera carga eléctrica gratis.</h3>
+          <p>Estrenando estaciones DC en 6 sucursales. Promo de apertura.</p>
+        </div>
+        <a href="#ubicaciones" class="promo-cta">Ver sucursales EV</a>
+      </div>
+
+      <div class="promo reveal">
+        <div>
+          <div class="promo-tag">// CUMPLEAÑOS</div>
+          <h3>Cargas el día de tu cumpleaños, te regalamos S/ 20.</h3>
+          <p>Mostrando tu DNI en caja. Una vez al año.</p>
+        </div>
+        <a href="#contacto" class="promo-cta">Cómo participar</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="hazard-stripe"></div>
+
+<!-- ============================================
+     CONTACTO
+     ============================================ -->
+<section id="contacto" class="section" data-scene-name="contacto" data-screen-label="07 Contacto">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-tag">// 07 · Conversemos</div>
+      <h2 class="section-title">¿Hablamos de <em>tu próximo</em><br>tanque lleno?</h2>
+      <p class="section-lead">Ya seas conductor, empresa o quieras ser parte del equipo, escríbenos.</p>
+    </div>
+
+    <div class="contact">
+      <div class="contact-info reveal">
+        <div class="contact-row">
+          <div class="key">Atención</div>
+          <div>
+            <div class="val"><a href="tel:+5117000000">(01) 700 — 0000</a></div>
+            <div class="sub">Línea 24/7 · gratuita desde fijos y móviles</div>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="key">Empresas</div>
+          <div>
+            <div class="val"><a href="mailto:flotas@volcan.pe">flotas@volcan.pe</a></div>
+            <div class="sub">Programa B2B · respondemos en 24h hábiles</div>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="key">Trabaja</div>
+          <div>
+            <div class="val"><a href="mailto:rrhh@volcan.pe">rrhh@volcan.pe</a></div>
+            <div class="sub">Postulaciones abiertas en toda la red</div>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="key">HQ</div>
+          <div>
+            <div class="val">Av. Industrial 4400, Lima</div>
+            <div class="sub">Lun a vie · 08:00 — 18:00</div>
+          </div>
+        </div>
+      </div>
+
+      <form class="contact-form reveal" onsubmit="event.preventDefault(); this.querySelector('button').textContent='Enviado ✓';">
+        <h3>Escríbenos</h3>
+        <div class="field">
+          <label for="cf-name">Nombre</label>
+          <input id="cf-name" type="text" placeholder="Tu nombre completo">
+        </div>
+        <div class="field">
+          <label for="cf-email">Email</label>
+          <input id="cf-email" type="email" placeholder="tu@email.com">
+        </div>
+        <div class="field">
+          <label for="cf-subject">Asunto</label>
+          <input id="cf-subject" type="text" placeholder="¿En qué podemos ayudarte?">
+        </div>
+        <div class="field">
+          <label for="cf-msg">Mensaje</label>
+          <textarea id="cf-msg" placeholder="Cuéntanos un poco más..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">Enviar mensaje</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     FOOTER
+     ============================================ -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-col">
+      <div class="footer-tagline">Combustible<br>que <em>mueve</em><br>tu mundo.</div>
+      <p style="color: var(--text-dim); font-size: 13px; max-width: 320px;">
+        Estación de Servicios Volcán · Red nacional de combustibles, lubricentro, minimarket y carga eléctrica.
+      </p>
+    </div>
+    <div class="footer-col">
+      <h5>Servicios</h5>
+      <ul>
+        <li><a href="#combustibles">Combustibles</a></li>
+        <li><a href="#servicios">Lubricentro</a></li>
+        <li><a href="#servicios">Lavado</a></li>
+        <li><a href="#servicios">Minimarket</a></li>
+        <li><a href="#servicios">Carga eléctrica</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Negocios</h5>
+      <ul>
+        <li><a href="#flotas">Flotas y empresas</a></li>
+        <li><a href="#flotas">Tarjeta corporativa</a></li>
+        <li><a href="#contacto">Trabaja con nosotros</a></li>
+        <li><a href="#contacto">Proveedores</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Contacto</h5>
+      <ul>
+        <li><a href="tel:+5117000000">(01) 700 — 0000</a></li>
+        <li><a href="mailto:hola@volcan.pe">hola@volcan.pe</a></li>
+        <li><a href="#ubicaciones">38 sucursales</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Volcán · Todos los derechos reservados</span>
+    <span>v1.0 · Industrial Edition</span>
+  </div>
+</footer>
+
+<script src="volcan-v1.js"></script>
+</body>
+</html>

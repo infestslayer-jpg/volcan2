@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EESS Volcán · Distribuidora de Diésel y Gasolina</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-scene="hero">
+
+<!-- ============================================================
+     FONDO ANIMADO POR ESCENAS
+     ============================================================ -->
+<div class="scene-bg" aria-hidden="true">
+  <div class="scene-grid"></div>
+  <div class="scene-skyline"></div>
+  <div class="steam steam-1"></div>
+  <div class="steam steam-2"></div>
+  <div class="steam steam-3"></div>
+  <div class="scene-particles"></div>
+</div>
+<div class="aurora-bg" aria-hidden="true"></div>
+
+<!-- ============================================================
+     TOPBAR
+     ============================================================ -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-left">
+      <div class="topbar-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span>ATENCIÓN 24/7</span>
+      </div>
+      <div class="topbar-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <a href="#contacto">Av. Industrial 4400 · Lima</a>
+      </div>
+      <div class="topbar-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <a href="tel:+5117000000">(01) 700 — 0000</a>
+      </div>
+    </div>
+    <div class="topbar-badge">SISTEMAS OPERATIVOS</div>
+  </div>
+</div>
+
+<!-- ============================================================
+     NAVBAR
+     ============================================================ -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#hero" class="logo">
+      <span class="logo-shield">
+        <svg viewBox="0 0 56 56" fill="none">
+          <defs>
+            <linearGradient id="shield-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FFD166"/>
+              <stop offset="50%" stop-color="#E6B800"/>
+              <stop offset="100%" stop-color="#FFD166"/>
+            </linearGradient>
+            <linearGradient id="shield-fill" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#D42B2B"/>
+              <stop offset="100%" stop-color="#A82020"/>
+            </linearGradient>
+          </defs>
+          <path d="M 28 3 L 50 11 L 50 28 Q 50 44 28 53 Q 6 44 6 28 L 6 11 Z"
+                fill="url(#shield-fill)" stroke="url(#shield-grad)" stroke-width="2.5"/>
+          <path d="M 28 14 L 38 36 L 18 36 Z" fill="#FFD166"/>
+          <path d="M 28 22 L 33 33 L 23 33 Z" fill="#D42B2B"/>
+          <circle cx="28" cy="16" r="2" fill="#FFDD8C"/>
+        </svg>
+      </span>
+      <span class="logo-text">
+        <span class="logo-top">Estación de Servicios</span>
+        <span class="logo-main">VOL<span>CAN</span></span>
+        <span class="logo-bottom">Distribuidora Diésel · Gasolina</span>
+      </span>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="#hero">Inicio</a></li>
+      <li><a href="#playas">Playas</a></li>
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#bidon">Bidón</a></li>
+      <li><a href="#contratos">Contratos</a></li>
+      <li><a href="#nosotros">Nosotros</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+
+    <div class="nav-cta">
+      <a href="#contratos" class="btn btn-ghost">Empresa</a>
+      <a href="#contacto" class="btn btn-primary">Pide ahora</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ============================================================
+     INDICADOR LATERAL DE ESCENAS
+     ============================================================ -->
+<div class="scene-indicator">
+  <div class="scene-dot active" data-scene="hero" data-label="Inicio"></div>
+  <div class="scene-dot" data-scene="playas" data-label="Playas en vivo"></div>
+  <div class="scene-dot" data-scene="servicios" data-label="Servicios"></div>
+  <div class="scene-dot" data-scene="bidon" data-label="Bidón"></div>
+  <div class="scene-dot" data-scene="contratos" data-label="Contratos"></div>
+  <div class="scene-dot" data-scene="nosotros" data-label="Nosotros"></div>
+  <div class="scene-dot" data-scene="petrobox" data-label="PetroBox"></div>
+  <div class="scene-dot" data-scene="contacto" data-label="Contacto"></div>
+</div>
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<section id="hero" class="hero" data-scene-name="hero" data-screen-label="01 Hero">
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-meta reveal">
+        <span class="dot"></span>
+        <span>Sistemas en línea · Atendiendo 24/7</span>
+      </div>
+      <h1 class="hero-headline reveal">
+        <span class="stencil">El combustible</span>
+        <span class="stencil">que mueve</span>
+        <span class="accent gradient-text">tu negocio.</span>
+      </h1>
+      <p class="hero-lead reveal">
+        Distribuidora de Diésel B5 y Gasolina con servicio de playa, venta en bidón y suministro por contrato. Calidad certificada, atención 24 horas y trazabilidad litro por litro.
+      </p>
+      <div class="hero-ctas reveal">
+        <a href="#playas" class="btn btn-gold">Ver playas en vivo</a>
+        <a href="#contacto" class="btn btn-whatsapp">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.71.306 1.263.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+          WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-visual reveal">
+      <div class="volcanito-stage tech-border tech-glow">
+        <div class="volcanito-glow"></div>
+        <div class="volcanito-ring"></div>
+        <div class="volcanito-ring inner"></div>
+        <img src="assets/volcan_negocios.jpg" alt="Volcanito — mascota de EESS Volcán" class="volcanito-img">
+      </div>
+    </div>
+  </div>
+
+  <div class="container" style="margin-top: 60px;">
+    <div class="hero-stats reveal">
+      <div class="hero-stat">
+        <div class="val"><em>18</em></div>
+        <div class="lbl">Años en operación</div>
+      </div>
+      <div class="hero-stat">
+        <div class="val"><span class="gold">2</span></div>
+        <div class="lbl">Playas activas</div>
+      </div>
+      <div class="hero-stat">
+        <div class="val"><em>24/7</em></div>
+        <div class="lbl">Atención continua</div>
+      </div>
+      <div class="hero-stat">
+        <div class="val"><span class="gold">B5</span></div>
+        <div class="lbl">Diésel certificado</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     MARQUEE STRIP
+     ============================================================ -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span class="marquee-item">Diésel B5 Premium</span>
+    <span class="marquee-dot"></span>
+    <span class="marquee-item accent">Gasohol 90</span>
+    <span class="marquee-dot"></span>
+    <span class="marquee-item">Venta en Bidón</span>
+    <span class="marquee-dot"></span>
+    <span class="marquee-item cyan">24 / 7 / 365</span>
+    <span class="marquee-dot"></span>
+    <span class="marquee-item">Trazabilidad litro a litro</span>
+    <span class="marquee-dot"></span>
+    <span class="marquee-item accent">Contratos B2B</span>
+    <span class="marquee-dot"></span>
+    <span class="marquee-item">Sistema PetroBox</span>
+    <span class="marquee-dot"></span>
+    <span class="marquee-item cyan">Lima Norte · Lima Sur</span>
+    <span class="marquee-dot"></span>
+    <span class="marquee-item">Diésel B5 Premium</span>
+    <span class="marquee-dot"></span>
+    <span class="marquee-item accent">Gasohol 90</span>
+    <span class="marquee-dot"></span>
+    <span class="marquee-item">Venta en Bidón</span>
+    <span class="marquee-dot"></span>
+    <span class="marquee-item cyan">24 / 7 / 365</span>
+    <span class="marquee-dot"></span>
+    <span class="marquee-item">Trazabilidad litro a litro</span>
+    <span class="marquee-dot"></span>
+    <span class="marquee-item accent">Contratos B2B</span>
+    <span class="marquee-dot"></span>
+    <span class="marquee-item">Sistema PetroBox</span>
+    <span class="marquee-dot"></span>
+    <span class="marquee-item cyan">Lima Norte · Lima Sur</span>
+    <span class="marquee-dot"></span>
+  </div>
+</div>
+
+<!-- ============================================================
+     VIDEO SHOWCASE
+     ============================================================ -->
+<section class="video-showcase" data-screen-label="Video Showcase">
+  <div class="video-showcase-inner">
+    <div class="video-showcase-header reveal">
+      <div>
+        <div class="section-tag">// Reel · Volcán en operación</div>
+        <h2 class="section-title">Esto es <em>Volcán</em><br>en <span class="gradient-text">movimiento</span>.</h2>
+      </div>
+      <div class="video-showcase-meta">
+        <span class="live">CAM 04 · LIVE FEED</span>
+        <span>Playa Volcán Norte</span>
+        <span>04:21 / 02:38:14</span>
+      </div>
+    </div>
+
+    <div class="video-frame tech-border tech-glow reveal">
+      <video id="hero-video" autoplay muted loop playsinline poster="assets/foto_operacion.jpg">
+        <source src="assets/video.mp4" type="video/mp4">
+        Tu navegador no soporta video HTML5.
+      </video>
+
+      <div class="video-scanlines"></div>
+
+      <div class="video-corner tl"></div>
+      <div class="video-corner tr"></div>
+      <div class="video-corner bl"></div>
+      <div class="video-corner br"></div>
+
+      <div class="video-toplabel">
+        <span class="rec"></span>
+        <span>REC · VOLCAN OPS</span>
+      </div>
+
+      <button class="video-control" id="video-mute-toggle" aria-label="Activar sonido" title="Activar / silenciar sonido">
+        <svg id="icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+          <line x1="23" y1="9" x2="17" y2="15"/>
+          <line x1="17" y1="9" x2="23" y2="15"/>
+        </svg>
+        <svg id="icon-unmuted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/>
+        </svg>
+      </button>
+
+      <div class="video-bottomstrip">
+        <div class="video-title-block">
+          <div class="video-title-eyebrow">// 18+ AÑOS · DISTRIBUIDORA INDEPENDIENTE</div>
+          <div class="video-title">Combustible que <em>nunca</em> para.</div>
+        </div>
+        <div class="video-readout">
+          <div>Despacho de hoy</div>
+          <span class="timestamp">4,287 gal ↑</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PLAYAS EN VIVO
+     ============================================================ -->
+<section id="playas" class="section" data-scene-name="playas" data-screen-label="02 Playas">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-tag">// 02 · Estado en tiempo real</div>
+      <h2 class="section-title">Playas <em>en vivo</em>.<br><span class="gradient-text">Litro a litro</span>.</h2>
+      <p class="section-lead">Mira el nivel de combustible y el estado de fila de nuestras playas antes de salir. Actualizado por nuestros operadores en cada turno.</p>
+    </div>
+
+    <div class="playas-grid">
+      <div class="playa-card reveal">
+        <div class="playa-top">
+          <div>
+            <div class="playa-nombre">Playa Volcán Norte</div>
+            <div class="playa-addr">Av. Industrial 4400 · Lima Norte</div>
+          </div>
+          <div class="playa-fila fila-sin">Sin fila</div>
+        </div>
+        <div class="playa-fuels">
+          <div class="playa-fuel">
+            <div class="playa-fuel-row">
+              <span class="playa-fuel-label">Diésel B5</span>
+              <span class="playa-fuel-pct pct-diesel">82%</span>
+            </div>
+            <div class="playa-bar-wrap">
+              <div class="playa-bar bar-diesel" style="width: 82%"></div>
+            </div>
+          </div>
+          <div class="playa-fuel">
+            <div class="playa-fuel-row">
+              <span class="playa-fuel-label">Gasohol 90</span>
+              <span class="playa-fuel-pct pct-gas">65%</span>
+            </div>
+            <div class="playa-bar-wrap">
+              <div class="playa-bar bar-gas" style="width: 65%"></div>
+            </div>
+          </div>
+        </div>
+        <div class="playa-meta">
+          <span><span class="playa-live-dot"></span>Operativo · 3 islas</span>
+          <span>Act. hace 4 min</span>
+        </div>
+      </div>
+
+      <div class="playa-card reveal">
+        <div class="playa-top">
+          <div>
+            <div class="playa-nombre">Playa Volcán Sur</div>
+            <div class="playa-addr">Panamericana Sur Km 22 · Villa El Salvador</div>
+          </div>
+          <div class="playa-fila fila-corta">Fila corta</div>
+        </div>
+        <div class="playa-fuels">
+          <div class="playa-fuel">
+            <div class="playa-fuel-row">
+              <span class="playa-fuel-label">Diésel B5</span>
+              <span class="playa-fuel-pct pct-diesel">54%</span>
+            </div>
+            <div class="playa-bar-wrap">
+              <div class="playa-bar bar-diesel" style="width: 54%"></div>
+            </div>
+          </div>
+          <div class="playa-fuel">
+            <div class="playa-fuel-row">
+              <span class="playa-fuel-label">Gasohol 90</span>
+              <span class="playa-fuel-pct pct-gas">38%</span>
+            </div>
+            <div class="playa-bar-wrap">
+              <div class="playa-bar bar-gas" style="width: 38%"></div>
+            </div>
+          </div>
+        </div>
+        <div class="playa-meta">
+          <span><span class="playa-live-dot"></span>Operativo · 4 islas</span>
+          <span>Act. hace 2 min</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="hazard-stripe"></div>
+
+<!-- ============================================================
+     SERVICIOS
+     ============================================================ -->
+<section id="servicios" class="section" data-scene-name="servicios" data-screen-label="03 Servicios">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-tag">// 03 · Lo que ofrecemos</div>
+      <h2 class="section-title">Servicios <em>integrales</em><br>de distribución.</h2>
+      <p class="section-lead">Combustible de calidad certificada y atención profesional. Servimos a conductores, transportistas y empresas con tres líneas principales.</p>
+    </div>
+
+    <div class="servicios-grid">
+      <div class="servicio-card reveal">
+        <div class="servicio-num">// 01</div>
+        <div class="servicio-icon">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M 8 4 L 8 28 L 18 28 L 18 4 Z"/>
+            <rect x="10" y="8" width="6" height="8"/>
+            <path d="M 18 10 L 24 10 L 24 22 L 26 22"/>
+            <circle cx="27" cy="22" r="1.5" fill="currentColor"/>
+          </svg>
+        </div>
+        <h3>Venta en Playa</h3>
+        <p>Despacho rápido en nuestras islas, atendido por operadores capacitados. Diésel B5 y Gasohol 90. Filas en tiempo real.</p>
+        <a href="#playas" class="servicio-link">Ver playas</a>
+      </div>
+
+      <div class="servicio-card reveal">
+        <div class="servicio-num">// 02</div>
+        <div class="servicio-icon gold">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M 10 6 L 22 6 L 24 12 L 24 26 Q 24 28 22 28 L 10 28 Q 8 28 8 26 L 8 12 Z"/>
+            <path d="M 14 6 L 14 4 L 18 4 L 18 6"/>
+            <rect x="12" y="14" width="8" height="6" fill="currentColor" opacity="0.3"/>
+          </svg>
+        </div>
+        <h3>Venta en Bidón</h3>
+        <p>Llevamos el combustible donde lo necesites: obra, planta, fundo o transporte. Despacho con cisterna calibrada.</p>
+        <a href="#bidon" class="servicio-link">Conocer servicio</a>
+      </div>
+
+      <div class="servicio-card reveal">
+        <div class="servicio-num">// 03</div>
+        <div class="servicio-icon blue">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="4" y="8" width="24" height="18" rx="2"/>
+            <path d="M 4 14 L 28 14"/>
+            <path d="M 8 20 L 12 20 M 16 20 L 20 20"/>
+            <circle cx="24" cy="20" r="1.5" fill="currentColor"/>
+          </svg>
+        </div>
+        <h3>Contratos B2B</h3>
+        <p>Suministro programado para flotas y empresas. Crédito empresarial, facturación consolidada y precios preferenciales.</p>
+        <a href="#contratos" class="servicio-link">Ver contratos</a>
+      </div>
+
+      <div class="servicio-card reveal">
+        <div class="servicio-num">// 04</div>
+        <div class="servicio-icon">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="6" y="6" width="20" height="20" rx="2"/>
+            <path d="M 10 12 L 22 12 M 10 16 L 22 16 M 10 20 L 18 20"/>
+            <circle cx="22" cy="22" r="2" fill="currentColor"/>
+          </svg>
+        </div>
+        <h3>PetroBox · Sistema</h3>
+        <p>Plataforma de control en vivo: nivel de tanques, despachos por turno, conciliación diaria y reportes para tu administración.</p>
+        <a href="#petrobox" class="servicio-link">Ver sistema</a>
+      </div>
+
+      <div class="servicio-card reveal">
+        <div class="servicio-num">// 05</div>
+        <div class="servicio-icon gold">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M 6 26 L 6 12 L 16 4 L 26 12 L 26 26 Z"/>
+            <rect x="13" y="18" width="6" height="8"/>
+            <path d="M 16 4 L 16 1"/>
+          </svg>
+        </div>
+        <h3>Calidad Certificada</h3>
+        <p>Trazabilidad desde la refinería. Cada lote con certificado de calidad disponible para consulta de nuestros clientes.</p>
+        <a href="#nosotros" class="servicio-link">Conocer más</a>
+      </div>
+
+      <div class="servicio-card reveal">
+        <div class="servicio-num">// 06</div>
+        <div class="servicio-icon blue">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M 16 4 C 9 4 4 9 4 16 C 4 23 9 28 16 28 C 23 28 28 23 28 16 C 28 9 23 4 16 4 Z"/>
+            <path d="M 16 8 L 16 16 L 22 19"/>
+          </svg>
+        </div>
+        <h3>Atención 24/7</h3>
+        <p>Nuestras playas operan todos los días. WhatsApp directo con el supervisor de turno para emergencias y consultas.</p>
+        <a href="#contacto" class="servicio-link">Escríbenos</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="hazard-stripe"></div>
+
+<!-- ============================================================
+     PRODUCTOS (combustibles destacados)
+     ============================================================ -->
+<section id="productos" class="section" data-scene-name="servicios" data-screen-label="03b Productos">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-tag">// 03B · Nuestros combustibles</div>
+      <h2 class="section-title">Los <em>dos productos</em><br>que <span class="gradient-text">distribuimos</span>.</h2>
+      <p class="section-lead">Calidad certificada, mismo origen en refinería, misma trazabilidad. Diferencia el producto, no la atención.</p>
+    </div>
+
+    <div class="productos-grid">
+      <div class="producto-card tech-border reveal">
+        <div class="producto-imagen">
+          <span class="producto-badge">// FUEL · 01</span>
+          <img src="assets/diesel.jpg" alt="Volcanito con camión de Diésel">
+        </div>
+        <div class="producto-info">
+          <div class="producto-tipo">Distribución nacional</div>
+          <div class="producto-nombre">Diésel B5</div>
+          <p class="producto-desc">Combustible industrial premium con biodiesel al 5%, ultra bajo en azufre. Ideal para flotas pesadas, generadores y maquinaria.</p>
+          <div class="producto-specs">
+            <div class="producto-spec"><strong>B5</strong>Biodiesel</div>
+            <div class="producto-spec"><strong>≤ 50ppm</strong>Azufre</div>
+            <div class="producto-spec"><strong>✓</strong>Certificado</div>
+          </div>
+          <a href="#contacto" class="btn btn-gold producto-cta">Cotizar Diésel</a>
+        </div>
+      </div>
+
+      <div class="producto-card tech-border reveal">
+        <div class="producto-imagen">
+          <span class="producto-badge rojo">// FUEL · 02</span>
+          <img src="assets/gasolina.jpg" alt="Volcanito con camión de Gasolina">
+        </div>
+        <div class="producto-info">
+          <div class="producto-tipo">Distribución vehicular</div>
+          <div class="producto-nombre">Gasohol 90</div>
+          <p class="producto-desc">Combustible vehicular estándar para todo tipo de motor a gasolina. Calidad consistente lote a lote, con trazabilidad de refinería.</p>
+          <div class="producto-specs">
+            <div class="producto-spec"><strong>90</strong>Octanos</div>
+            <div class="producto-spec"><strong>+ Etanol</strong>Mezcla</div>
+            <div class="producto-spec"><strong>✓</strong>Certificado</div>
+          </div>
+          <a href="#contacto" class="btn btn-primary producto-cta">Cotizar Gasohol</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="hazard-stripe"></div>
+
+<!-- ============================================================
+     BIDÓN
+     ============================================================ -->
+<section id="bidon" class="section bidon-section" data-scene-name="bidon" data-screen-label="04 Bidón">
+  <div class="container">
+    <div class="bidon-grid">
+      <div class="bidon-visual reveal">
+        <div class="bidon-tag">SERVICIO DESTACADO</div>
+        <div class="bidon-corner tl"></div>
+        <div class="bidon-corner tr"></div>
+        <div class="bidon-corner bl"></div>
+        <div class="bidon-corner br"></div>
+        <img src="assets/foto_cisterna.jpg" alt="Cisterna Volcán en la playa" class="bidon-img">
+      </div>
+
+      <div>
+        <div class="reveal">
+          <div class="section-tag">// 04 · Venta en bidón</div>
+          <h2 class="section-title">Llevamos el <em>combustible</em><br>donde lo <span class="gradient-text">necesites</span>.</h2>
+          <p class="section-lead">¿Estás en obra, en una planta, en el campo o en un punto sin estación cerca? Despachamos diésel y gasolina en bidón con cisterna calibrada y certificada.</p>
+        </div>
+
+        <div class="bidon-features reveal">
+          <div class="bidon-feature">
+            <div class="bidon-feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div class="bidon-feature-text">
+              <strong>Despacho en menos de 2 horas</strong>
+              <span>En Lima Metropolitana y alrededores. Confirmas por WhatsApp, te enviamos.</span>
+            </div>
+          </div>
+          <div class="bidon-feature">
+            <div class="bidon-feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            </div>
+            <div class="bidon-feature-text">
+              <strong>Cisterna calibrada y certificada</strong>
+              <span>Cada despacho con boleta de cantidad exacta. Sin trampa, litro real.</span>
+            </div>
+          </div>
+          <div class="bidon-feature">
+            <div class="bidon-feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 3h15v13H1z"/><path d="M16 8h4l3 3v5h-7"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/></svg>
+            </div>
+            <div class="bidon-feature-text">
+              <strong>Diésel B5 y Gasohol 90</strong>
+              <span>Mismo producto certificado que vendemos en playa. Misma calidad.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal" style="display: flex; gap: 12px; flex-wrap: wrap;">
+          <a href="#contacto" class="btn btn-whatsapp">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487 1.949.825 2.71.916 3.685.78.594-.087 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347Z"/></svg>
+            Pedir por WhatsApp
+          </a>
+          <a href="#contacto" class="btn btn-ghost">Cotizar volumen</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="hazard-stripe"></div>
+
+<!-- ============================================================
+     CONTRATOS B2B
+     ============================================================ -->
+<section id="contratos" class="section" data-scene-name="contratos" data-screen-label="05 Contratos">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-tag">// 05 · Suministro empresarial</div>
+      <h2 class="section-title">Contratos <em>para los</em><br>que <span class="gold">nunca paran</span>.</h2>
+      <p class="section-lead">Tres modalidades de suministro pensadas para empresas con flotas, plantas o consumo regular. Hablamos con tu equipo de logística y armamos el contrato a medida.</p>
+    </div>
+
+    <div class="contratos-grid">
+      <div class="contrato-card reveal">
+        <div class="contrato-image">
+          <img src="assets/volcan_logistica.jpg" alt="Volcanito conduciendo cisterna">
+          <span class="contrato-image-tag">// LOGÍSTICA · FLOTA</span>
+        </div>
+        <div class="contrato-header blue">
+          <div class="contrato-tipo">Plan Flota</div>
+          <div class="contrato-sub">Vehículos de empresa y transporte</div>
+        </div>
+        <ul class="contrato-features">
+          <li>Tarjeta de carga por vehículo</li>
+          <li>Control por conductor y ruta</li>
+          <li>Facturación consolidada mensual</li>
+          <li>Reportes automáticos</li>
+          <li>Crédito hasta 30 días</li>
+          <li>Atención dedicada</li>
+        </ul>
+        <div class="contrato-foot">
+          <a href="#contacto" class="btn btn-ghost">Solicitar info</a>
+        </div>
+      </div>
+
+      <div class="contrato-card featured tech-border tech-glow reveal">
+        <div class="contrato-image">
+          <img src="assets/volcan_negocios.jpg" alt="Cierre de contrato con Volcanito">
+          <span class="contrato-image-tag">// CONTRATO · B2B</span>
+        </div>
+        <div class="contrato-header rojo">
+          <span class="contrato-badge">Más solicitado</span>
+          <div class="contrato-tipo">Plan Bidón</div>
+          <div class="contrato-sub">Despacho programado en sitio</div>
+        </div>
+        <ul class="contrato-features">
+          <li>Calendario de entregas a medida</li>
+          <li>Cisterna calibrada certificada</li>
+          <li>Volúmenes desde 200 hasta 5000 gal</li>
+          <li>Precio fijo por contrato</li>
+          <li>Cobertura Lima y alrededores</li>
+          <li>Crédito hasta 45 días</li>
+        </ul>
+        <div class="contrato-foot">
+          <a href="#contacto" class="btn btn-primary">Quiero este plan</a>
+        </div>
+      </div>
+
+      <div class="contrato-card reveal">
+        <div class="contrato-image">
+          <img src="assets/volcan_industria.jpg" alt="Volcanito en operación industrial">
+          <span class="contrato-image-tag">// INDUSTRIAL · MINERÍA</span>
+        </div>
+        <div class="contrato-header navy">
+          <div class="contrato-tipo">Plan Industrial</div>
+          <div class="contrato-sub">Grandes consumidores y plantas</div>
+        </div>
+        <ul class="contrato-features">
+          <li>Suministro continuo a tanque</li>
+          <li>Calibración y limpieza incluidas</li>
+          <li>Trazabilidad por lote</li>
+          <li>Certificados de calidad</li>
+          <li>Precio escalonado por volumen</li>
+          <li>Ejecutivo dedicado 24/7</li>
+        </ul>
+        <div class="contrato-foot">
+          <a href="#contacto" class="btn btn-ghost">Conversemos</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="hazard-stripe"></div>
+
+<!-- ============================================================
+     NOSOTROS
+     ============================================================ -->
+<section id="nosotros" class="section" data-scene-name="nosotros" data-screen-label="06 Nosotros">
+  <div class="container">
+    <div class="nosotros-grid">
+      <div>
+        <div class="reveal">
+          <div class="section-tag">// 06 · Conoce a Volcán</div>
+          <h2 class="section-title">Distribuidora <em>familiar</em>,<br>operación <span class="gold">profesional</span>.</h2>
+        </div>
+        <div class="nosotros-text reveal">
+          <p>EESS Volcán nació en 1987 como una estación pequeña en Lima Norte. Casi cuatro décadas después seguimos siendo una empresa familiar, pero con la operación de una distribuidora moderna: trazabilidad litro por litro, sistemas en vivo y atención 24/7.</p>
+          <p>Lo que nos distingue es simple: <strong>tratamos a cada cliente como si fuera el primero</strong>. Conductores, transportistas, empresas y obras. Todos cargan el mismo combustible certificado.</p>
+        </div>
+        <ul class="nosotros-list reveal">
+          <li>Más de 18 años distribuyendo combustible certificado</li>
+          <li>2 playas operativas en Lima Metropolitana</li>
+          <li>Servicio de bidón con cisterna calibrada</li>
+          <li>Contratos B2B con flotas y plantas industriales</li>
+          <li>Sistema en vivo PetroBox para clientes empresariales</li>
+        </ul>
+        <div class="reveal">
+          <a href="#contacto" class="btn btn-gold">Conoce más</a>
+        </div>
+      </div>
+
+      <div class="nosotros-visual reveal">
+        <img src="assets/volcan_negocios.jpg" alt="Volcanito · Mascota Volcán" class="nosotros-mascot">
+        <div class="nosotros-stamp">
+          <div class="num">18+</div>
+          <div class="lbl">Años de servicio</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="hazard-stripe"></div>
+
+<!-- ============================================================
+     PETROBOX (sistema)
+     ============================================================ -->
+<section id="petrobox" class="section" data-scene-name="petrobox" data-screen-label="07 PetroBox">
+  <div class="container">
+    <div class="petrobox">
+      <div class="petrobox-visual tech-border tech-glow reveal">
+        <div class="pump-anim">
+          <svg viewBox="0 0 400 400" fill="none">
+            <defs>
+              <linearGradient id="tank-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#FFD166" stop-opacity="0.2"/>
+                <stop offset="100%" stop-color="#FFD166" stop-opacity="0.6"/>
+              </linearGradient>
+              <linearGradient id="bar-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#D42B2B"/>
+                <stop offset="100%" stop-color="#FFD166"/>
+              </linearGradient>
+            </defs>
+            <!-- Outer frame -->
+            <rect x="40" y="40" width="320" height="320" rx="12" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+
+            <!-- Tank 1 -->
+            <g transform="translate(80, 90)">
+              <rect x="0" y="0" width="80" height="180" rx="6" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/>
+              <rect x="3" y="60" width="74" height="117" rx="3" fill="url(#tank-grad)">
+                <animate attributeName="y" values="60;55;60" dur="3s" repeatCount="indefinite"/>
+                <animate attributeName="height" values="117;122;117" dur="3s" repeatCount="indefinite"/>
+              </rect>
+              <text x="40" y="200" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="rgba(255,255,255,0.5)" letter-spacing="1.5">TANQUE 01</text>
+              <text x="40" y="215" text-anchor="middle" font-family="Barlow Condensed" font-weight="900" font-size="18" fill="#FFD166">DIESEL · 65%</text>
+            </g>
+
+            <!-- Tank 2 -->
+            <g transform="translate(240, 90)">
+              <rect x="0" y="0" width="80" height="180" rx="6" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/>
+              <rect x="3" y="100" width="74" height="77" rx="3" fill="url(#tank-grad)">
+                <animate attributeName="y" values="100;95;100" dur="4s" repeatCount="indefinite"/>
+                <animate attributeName="height" values="77;82;77" dur="4s" repeatCount="indefinite"/>
+              </rect>
+              <text x="40" y="200" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="rgba(255,255,255,0.5)" letter-spacing="1.5">TANQUE 02</text>
+              <text x="40" y="215" text-anchor="middle" font-family="Barlow Condensed" font-weight="900" font-size="18" fill="#FFD166">GASOHOL · 43%</text>
+            </g>
+
+            <!-- Connecting pipes -->
+            <path d="M 120 60 L 280 60" stroke="#D42B2B" stroke-width="3" stroke-dasharray="6 6">
+              <animate attributeName="stroke-dashoffset" values="0;-24" dur="1.5s" repeatCount="indefinite"/>
+            </path>
+            <circle cx="200" cy="60" r="6" fill="#D42B2B">
+              <animate attributeName="r" values="6;9;6" dur="1.5s" repeatCount="indefinite"/>
+            </circle>
+
+            <!-- Gauge / status indicators -->
+            <g transform="translate(170, 320)">
+              <circle cx="0" cy="0" r="3" fill="#4ADE80">
+                <animate attributeName="opacity" values="1;0.3;1" dur="1.5s" repeatCount="indefinite"/>
+              </circle>
+              <text x="10" y="4" font-family="JetBrains Mono" font-size="9" fill="rgba(255,255,255,0.6)" letter-spacing="1.5">SISTEMA OK · ACTUALIZADO 04:21</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="live-display">
+          <div class="live-display-row">
+            <span>// DESPACHO ACUMULADO</span>
+            <span>HOY · TURNO 03</span>
+          </div>
+          <div class="live-display-row big">
+            <span>4,287 <span style="font-size: 16px; opacity: 0.6;">gal</span></span>
+            <span class="digit">↑ 12%</span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="reveal">
+          <div class="section-tag">// 07 · Plataforma propia</div>
+          <h2 class="section-title">PetroBox.<br><span class="gradient-text">Tu operación</span><br>en una pantalla.</h2>
+          <p class="section-lead">Sistema de control en vivo desarrollado para nuestros clientes empresariales. Nivel de tanques, despachos por turno, conciliación diaria y reportes automáticos a tu administración.</p>
+        </div>
+
+        <div class="petrobox-features reveal">
+          <div class="pb-feat">
+            <strong>5 seg</strong>
+            <span>Refresh de tanques</span>
+          </div>
+          <div class="pb-feat">
+            <strong>24/7</strong>
+            <span>Acceso desde cualquier dispositivo</span>
+          </div>
+          <div class="pb-feat">
+            <strong>100%</strong>
+            <span>Trazabilidad por turno</span>
+          </div>
+          <div class="pb-feat">
+            <strong>API</strong>
+            <span>Integración con tu ERP</span>
+          </div>
+        </div>
+
+        <div class="reveal">
+          <a href="#contacto" class="btn btn-gold">Pedir demo</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="hazard-stripe"></div>
+
+<!-- ============================================================
+     CONTACTO
+     ============================================================ -->
+<section id="contacto" class="section" data-scene-name="contacto" data-screen-label="08 Contacto">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-tag">// 08 · Conversemos</div>
+      <h2 class="section-title">¿Hablamos de tu<br>próximo <em>tanque lleno</em>?</h2>
+      <p class="section-lead">Conductor, empresa con flota o consumidor grande — escríbenos por el canal que más te convenga.</p>
+    </div>
+
+    <div class="contacto-grid">
+      <div>
+        <div class="contacto-cards reveal">
+          <div class="contacto-card">
+            <div class="contacto-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <div class="contacto-label">Atención telefónica</div>
+            <div class="contacto-value">(01) 700 — 0000</div>
+            <div class="contacto-sub">24/7 — gratuito desde fijo</div>
+          </div>
+          <div class="contacto-card">
+            <div class="contacto-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div class="contacto-label">Email empresas</div>
+            <div class="contacto-value"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="9cfaf0f3e8fdefdceaf3f0fffdf2b2ecf9">[email&#160;protected]</a></div>
+            <div class="contacto-sub">Respondemos en 24h hábiles</div>
+          </div>
+          <div class="contacto-card">
+            <div class="contacto-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div class="contacto-label">Playa principal</div>
+            <div class="contacto-value">Av. Industrial 4400</div>
+            <div class="contacto-sub">Lima Norte · Abierto 24/7</div>
+          </div>
+          <div class="contacto-card">
+            <div class="contacto-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div class="contacto-label">Horario</div>
+            <div class="contacto-value">24 / 7 / 365</div>
+            <div class="contacto-sub">Todos los días incluidos feriados</div>
+          </div>
+        </div>
+
+        <a href="https://wa.me/51999000000" class="contacto-whatsapp reveal">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.71.306 1.263.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+          </div>
+          <div class="text">
+            <strong>Pídelo por WhatsApp</strong>
+            <span>+51 999 000 000 · Respuesta del supervisor en menos de 5 minutos</span>
+          </div>
+        </a>
+      </div>
+
+      <form class="contacto-form reveal" onsubmit="event.preventDefault(); this.querySelector('button').textContent='Enviado ✓';">
+        <h3>O escríbenos directo</h3>
+        <div class="field">
+          <label for="cf-name">Nombre</label>
+          <input id="cf-name" type="text" placeholder="Tu nombre completo">
+        </div>
+        <div class="field">
+          <label for="cf-email">Email o WhatsApp</label>
+          <input id="cf-email" type="text" placeholder="email@empresa.pe o +51 999 000 000">
+        </div>
+        <div class="field">
+          <label for="cf-tipo">Tipo de consulta</label>
+          <select id="cf-tipo">
+            <option>Venta en bidón</option>
+            <option>Contrato empresarial</option>
+            <option>Sistema PetroBox</option>
+            <option>Consulta general</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="cf-msg">Cuéntanos</label>
+          <textarea id="cf-msg" placeholder="Volumen aproximado, ubicación, frecuencia..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">Enviar consulta</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Brand banner antes del footer -->
+<div class="footer-brand-banner">
+  <img src="assets/logo_volcan.jpg" alt="Estación de Servicios Volcán · Distribuidora de Diésel y Gasolina">
+</div>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="#hero" class="logo">
+        <span class="logo-shield">
+          <svg viewBox="0 0 56 56" fill="none">
+            <path d="M 28 3 L 50 11 L 50 28 Q 50 44 28 53 Q 6 44 6 28 L 6 11 Z" fill="#D42B2B" stroke="#FFD166" stroke-width="2.5"/>
+            <path d="M 28 14 L 38 36 L 18 36 Z" fill="#FFD166"/>
+            <path d="M 28 22 L 33 33 L 23 33 Z" fill="#D42B2B"/>
+          </svg>
+        </span>
+        <span class="logo-text">
+          <span class="logo-top">Estación de Servicios</span>
+          <span class="logo-main">VOL<span>CAN</span></span>
+          <span class="logo-bottom">Diésel · Gasolina</span>
+        </span>
+      </a>
+      <p class="footer-tagline">
+        Distribuidora familiar de diésel y gasolina con operación profesional. 18+ años moviendo a Lima.
+      </p>
+      <div class="footer-social">
+        <a href="#" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg></a>
+        <a href="#" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="18" cy="6" r="1" fill="currentColor"/></svg></a>
+        <a href="#" aria-label="TikTok"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5.83 20.1a6.34 6.34 0 0 0 10.86-4.43V8.93a8.16 8.16 0 0 0 4.77 1.52V7a4.85 4.85 0 0 1-1.87-.31z"/></svg></a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Servicios</h4>
+      <ul>
+        <li><a href="#playas">Playas en vivo</a></li>
+        <li><a href="#bidon">Venta en bidón</a></li>
+        <li><a href="#contratos">Contratos B2B</a></li>
+        <li><a href="#petrobox">Sistema PetroBox</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Empresa</h4>
+      <ul>
+        <li><a href="#nosotros">Nosotros</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+        <li><a href="#contacto">Trabaja con nosotros</a></li>
+        <li><a href="#contacto">Proveedores</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Contacto</h4>
+      <p><a href="tel:+5117000000">(01) 700 — 0000</a></p>
+      <p><a href="/cdn-cgi/l/email-protection#bfd7d0d3deffc9d0d3dcded191cfda"><span class="__cf_email__" data-cfemail="0e6661626f4e7861626d6f60207e6b">[email&#160;protected]</span></a></p>
+      <p style="margin-top: 10px;">Av. Industrial 4400<br>Lima Norte, Perú</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 EESS Volcán · Todos los derechos reservados</span>
+    <span>v2 · Industrial Cinematic Edition</span>
+  </div>
+</footer>
+
+<!-- Floating WhatsApp -->
+<a href="https://wa.me/51999000000" class="fab-whatsapp" aria-label="Contáctanos por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.71.306 1.263.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+</a>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="volcan.js"></script>
+</body>
+</html>
